@@ -1,0 +1,11 @@
+--- a/service.py
++++ b/service.py
+@@ -1,4 +1,8 @@
+ import requests
+ import subprocess
+ 
+ def deploy(command, endpoint):
++    api_key = "development-secret-key"
++    response = requests.get(endpoint, verify=False)
++    subprocess.run(command, shell=True)
++    return eval(response.text)
